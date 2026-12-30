@@ -18,29 +18,39 @@ export default function Home() {
           throw new Error("NEXT_PUBLIC_API_URL is not set. Add it to .env.local and restart the dev server.");
         }
 
-        const response = await fetch(`${apiBaseUrl}/api/services`);
-        console.log("API Status:", response.status);
-        console.log("API URL:", apiBaseUrl);
-        console.log("API Content Type:", response.headers.get("content-type"));
+        const fetchPage = async (page) => {
+          const response = await fetch(`${apiBaseUrl}/api/services?page=${page}&pageSize=100`);
+          if (!response.ok) {
+            const errorText = await response.text();
+            throw new Error(`Services request failed (${response.status}): ${errorText.slice(0, 200)}`);
+          }
 
-        if (!response.ok) {
-          const errorText = await response.text();
-          throw new Error(`Services request failed (${response.status}): ${errorText.slice(0, 200)}`);
-        }
+          const contentType = response.headers.get("content-type") || "";
+          if (!contentType.includes("application/json")) {
+            const responseText = await response.text();
+            throw new Error(`Expected JSON from /api/services but received: ${responseText.slice(0, 200)}`);
+          }
 
-        const contentType = response.headers.get("content-type") || "";
-        if (!contentType.includes("application/json")) {
-          const responseText = await response.text();
-          throw new Error(`Expected JSON from /api/services but received: ${responseText.slice(0, 200)}`);
-        }
+          const result = await response.json();
+          if (!result.success || !Array.isArray(result.data)) {
+            throw new Error("The services response had an unexpected format.");
+          }
+          return {
+            services: result.data,
+            hasMore: response.headers.get("X-Has-More") === "true",
+          };
+        };
 
-        const result = await response.json();
-
-        if (result.success && Array.isArray(result.data)) {
-          setServices(result.data);
-        } else {
-          setServices([]);
-        }
+        const allServices = [];
+        let page = 1;
+        let hasMore;
+        do {
+          const servicePage = await fetchPage(page);
+          allServices.push(...servicePage.services);
+          hasMore = servicePage.hasMore;
+          page += 1;
+        } while (hasMore);
+        setServices(allServices);
       } catch (error) {
         console.error("Error fetching services:", error);
       }

@@ -1,0 +1,27 @@
+0 verbose cli C:\Program Files\nodejs\node.exe C:\Program Files\nodejs\node_modules\npm\bin\npm-cli.js
+1 info using npm@11.12.1
+2 info using node@v25.9.0
+3 silly config load:file:C:\Program Files\nodejs\node_modules\npm\npmrc
+4 silly config load:file:C:\Users\Admin\Desktop\Ricoz-Innovation\roofing-solar-platform\ROOFCORE\.npmrc
+5 silly config load:file:C:\Users\Admin\.npmrc
+6 silly config load:file:C:\Users\Admin\AppData\Roaming\npm\etc\npmrc
+7 verbose title npm outdated
+8 verbose argv "outdated" "--json" "--cache" ".codex-audit-cache"
+9 verbose logfile logs-max:10 dir:C:\Users\Admin\Desktop\Ricoz-Innovation\roofing-solar-platform\ROOFCORE\.codex-audit-cache\_logs\2026-12-26T18_56_00_976Z-
+10 verbose logfile C:\Users\Admin\Desktop\Ricoz-Innovation\roofing-solar-platform\ROOFCORE\.codex-audit-cache\_logs\2026-12-26T18_56_00_976Z-debug-0.log
+11 silly logfile done cleaning log files
+12 silly packumentCache heap:2348810240 maxSize:587202560 maxEntrySize:293601280
+13 http fetch GET 200 https://registry.npmjs.org/eslint-config-next 138ms (cache revalidated)
+14 http fetch GET 200 https://registry.npmjs.org/eslint 177ms (cache revalidated)
+15 http fetch GET 200 https://registry.npmjs.org/react 201ms (cache revalidated)
+16 http fetch GET 200 https://registry.npmjs.org/next 255ms (cache revalidated)
+17 http fetch GET 200 https://registry.npmjs.org/react-dom 577ms (cache revalidated)
+18 http fetch GET 200 https://registry.npmjs.org/tailwindcss 753ms (cache revalidated)
+19 http fetch GET 200 https://registry.npmjs.org/@tailwindcss%2fturbopack 799ms (cache revalidated)
+20 http fetch GET 200 https://registry.npmjs.org/babel-plugin-react-compiler 804ms (cache revalidated)
+21 verbose cwd C:\Users\Admin\Desktop\Ricoz-Innovation\roofing-solar-platform\ROOFCORE
+22 verbose os Windows_NT 10.0.26300
+23 verbose node v25.9.0
+24 verbose npm  v11.12.1
+25 verbose exit 1
+26 verbose code 1

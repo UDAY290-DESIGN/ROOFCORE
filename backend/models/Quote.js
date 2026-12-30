@@ -29,4 +29,6 @@ const quoteSchema = new mongoose.Schema({
   }
 });
 
+quoteSchema.index({ createdAt: -1, _id: -1 });
+
 module.exports = mongoose.model("Quote", quoteSchema);
